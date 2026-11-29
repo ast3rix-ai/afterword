@@ -40,6 +40,13 @@ pub fn is_non_speech(text: &str) -> bool {
     (t.starts_with('[') && t.ends_with(']')) || (t.starts_with('(') && t.ends_with(')')) || (t.starts_with('*') && t.ends_with('*') && t.len() > 1)
 }
 
+/// A long segment with almost no words ("Ďakujem za pozornosť." stretched over a whole 30 s
+/// window) is whisper filling silence or noise with a stock phrase: real speech runs at 2–3 words
+/// per second, so ≥ 15 s at under 0.2 words/s is never a transcript of speech.
+pub fn is_sparse_hallucination(dur_sec: f64, text: &str) -> bool {
+    dur_sec >= 15.0 && (text.split_whitespace().count() as f64) < 0.2 * dur_sec
+}
+
 /// Parse `-ojf` JSON into (language, words). Token text can hold partial UTF-8; read lossily.
 pub fn parse_json(path: &Path) -> Result<(String, Vec<RawWord>)> {
     let bytes = std::fs::read(path).map_err(|e| anyhow!("read whisper json: {e}"))?;
@@ -55,6 +62,10 @@ pub fn parse_json(path: &Path) -> Result<(String, Vec<RawWord>)> {
     let balance = |s: &str| s.chars().filter(|c| matches!(c, '[' | '(')).count() as i32 - s.chars().filter(|c| matches!(c, ']' | ')')).count() as i32;
     for seg in v["transcription"].as_array().cloned().unwrap_or_default() {
         let seg_end = seg["offsets"]["to"].as_f64().unwrap_or(0.0) / 1000.0;
+        let seg_start = seg["offsets"]["from"].as_f64().unwrap_or(0.0) / 1000.0;
+        if is_sparse_hallucination(seg_end - seg_start, seg["text"].as_str().unwrap_or("")) {
+            continue;
+        }
         let mut first_in_seg = true;
         for tk in seg["tokens"].as_array().cloned().unwrap_or_default() {
             let t = tk["text"].as_str().unwrap_or("");
@@ -127,6 +138,49 @@ pub fn clean_words(raw: Vec<RawWord>) -> Vec<RawWord> {
         }
     }
     out
+}
+
+/// Longest phrase (in words) checked for back-to-back repetition.
+const LOOP_MAX_PHRASE: usize = 16;
+
+fn loop_key(w: &str) -> String {
+    w.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect()
+}
+
+/// Remove whisper repetition loops: a phrase of 1–16 words repeated back to back (3+ times, 4+
+/// for a single word) is decoder output, not speech. The first copy is kept (it is usually the
+/// real utterance the decoder got stuck on), except for short loops (≤ 3 words) repeated 6+
+/// times, which whisper produces over silence or noise ("Ďakujem." ×7, "Čo, ľudová?" ×157):
+/// those go entirely. Language-independent; comparison ignores case and punctuation.
+pub fn drop_repetition_loops(words: Vec<RawWord>) -> Vec<RawWord> {
+    let keys: Vec<String> = words.iter().map(|w| loop_key(&w.text)).collect();
+    let n = words.len();
+    let mut keep = vec![true; n];
+    let mut i = 0;
+    while i < n {
+        let mut best: Option<(usize, usize)> = None; // (phrase length, repetitions)
+        for len in 1..=LOOP_MAX_PHRASE {
+            if i + 2 * len > n { break; }
+            if keys[i..i + len].iter().any(|k| k.is_empty()) { continue; }
+            let mut r = 1;
+            while i + (r + 1) * len <= n && keys[i + r * len..i + (r + 1) * len] == keys[i..i + len] {
+                r += 1;
+            }
+            let need = if len == 1 { 4 } else { 3 };
+            if r >= need && best.is_none_or(|(bl, br)| r * len > bl * br) {
+                best = Some((len, r));
+            }
+        }
+        match best {
+            Some((len, r)) => {
+                let from = if len <= 3 && r >= 6 { i } else { i + len };
+                keep[from..i + r * len].iter_mut().for_each(|k| *k = false);
+                i += r * len;
+            }
+            None => i += 1,
+        }
+    }
+    words.into_iter().zip(keep).filter_map(|(w, k)| k.then_some(w)).collect()
 }
 
 /// Cutword's onset snapping: DTW anchors land ~0.1-0.2 s late; pull starts back to the voiced
@@ -298,7 +352,7 @@ pub fn transcribe(run: &WhisperRun, wav: &Path, work: &Path, mixed: bool, on: &(
         let base = work.join("whisper");
         let jsons = run_with_fallback(run, &[(wav.to_path_buf(), base)], total, on, cancel)?;
         let (lang, raw) = parse_json(&jsons[0])?;
-        let mut raw = clean_words(raw);
+        let mut raw = drop_repetition_loops(clean_words(raw));
         refine_with_energy(&mut raw, &db, thr);
         let lang = if run.language == "auto" { lang } else { run.language.to_string() };
         out.extend(raw.into_iter().map(|w| TWord { text: w.text, start: w.start, end: w.end, lang: lang.clone() }));
@@ -338,7 +392,7 @@ pub fn transcribe(run: &WhisperRun, wav: &Path, work: &Path, mixed: bool, on: &(
             r.end = (r.end + w.start).min(w.end);
             r
         }).collect();
-        raw = clean_words(raw);
+        raw = drop_repetition_loops(clean_words(raw));
         refine_with_energy(&mut raw, &db, thr);
         let spoken: f64 = raw.iter().map(|r| r.end - r.start).sum();
         *lang_dur.entry(lang.clone()).or_default() += spoken;
@@ -368,6 +422,39 @@ mod tests {
         assert_eq!(t, vec!["Dobrý", "deň.", "Áno"]);
         assert!((words[0].start - 17.02).abs() < 1e-9);
         let _ = std::fs::remove_file(&p);
+    }
+
+    fn ws(text: &str) -> Vec<RawWord> {
+        text.split_whitespace().enumerate().map(|(i, t)| RawWord { text: t.into(), start: i as f64, end: i as f64 + 0.5 }).collect()
+    }
+    fn txt(w: &[RawWord]) -> String {
+        w.iter().map(|w| w.text.as_str()).collect::<Vec<_>>().join(" ")
+    }
+
+    #[test]
+    fn sparse_long_segments_are_hallucinations() {
+        assert!(is_sparse_hallucination(30.0, " Ďakujem za pozornosť."));
+        assert!(is_sparse_hallucination(30.0, " Thank you."));
+        assert!(!is_sparse_hallucination(30.0, " a pomaly, s pauzami, sme si prešli celý rozpočet na budúci rok"));
+        assert!(!is_sparse_hallucination(4.0, " Ďakujem."));
+    }
+
+    #[test]
+    fn repetition_loops_are_removed() {
+        // a long phrase loop keeps its first (real) copy
+        let w = ws("ok tak a to je to, že mám ostatnú vec, a to je to, že mám ostatnú vec, A to je to že mám ostatnú vec. a to je to, že mám ostatnú vec, koniec");
+        assert_eq!(txt(&drop_repetition_loops(w)), "ok tak a to je to, že mám ostatnú vec, koniec");
+        // a short loop over silence goes entirely
+        let mut s = String::from("dobre, ďakujem. ");
+        for _ in 0..40 { s.push_str("Čo, ľudová? "); }
+        s.push_str("Ďakujeme. Ďakujeme. Ďakujeme. Ďakujeme. Ďakujeme. Ďakujeme. Ďakujeme.");
+        assert_eq!(txt(&drop_repetition_loops(ws(&s))), "dobre, ďakujem.");
+        // normal speech, including short natural repeats, is untouched
+        for keep in ["áno áno, presne tak", "nie, nie, nie, to nie", "to je to je dobré", "one two three one two three four"] {
+            assert_eq!(txt(&drop_repetition_loops(ws(keep))), keep, "{keep}");
+        }
+        // a word said four times or more collapses to one
+        assert_eq!(txt(&drop_repetition_loops(ws("áno áno áno áno áno tak"))), "áno tak");
     }
 
     #[test]

@@ -49,6 +49,8 @@
   "processing.detail.transcribing": "Turning speech into text",
   "processing.detail.diarizing": "Working out who said what",
   "processing.detail.writing-notes": "Summary, decisions and action items",
+  "processing.notesPart": "Reading part {part} of {total} of the meeting",
+  "processing.notesFinal": "Putting the notes together",
   "processing.done": "Done",
   "processing.estimating": "Estimating time…",
   "processing.lessThanMinute": "Less than a minute left",

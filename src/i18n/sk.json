@@ -52,6 +52,8 @@
   "processing.detail.transcribing": "Reč sa mení na text",
   "processing.detail.diarizing": "Zisťuje sa, kto čo povedal",
   "processing.detail.writing-notes": "Zhrnutie, rozhodnutia a úlohy",
+  "processing.notesPart": "Čítam časť {part} z {total} stretnutia",
+  "processing.notesFinal": "Skladám výsledné poznámky",
   "processing.done": "Hotovo",
   "processing.estimating": "Odhaduje sa čas…",
   "processing.lessThanMinute": "Zostáva menej ako minúta",

@@ -396,8 +396,13 @@ pub fn run() {
         )
         .setup(|app| {
             let h = app.handle();
-            let config_dir = h.path().app_config_dir()?;
-            let default_data_dir = h.path().app_data_dir()?;
+            // AFTERWORD_DATA_DIR (same variable afterword-mcp reads) points the whole app at another
+            // folder: meetings, models and settings (in <dir>/config). Used for scratch data in
+            // development and tests.
+            let (config_dir, default_data_dir) = match std::env::var_os("AFTERWORD_DATA_DIR").filter(|v| !v.is_empty()) {
+                Some(d) => { let d = std::path::absolute(PathBuf::from(d))?; (d.join("config"), d) }
+                None => (h.path().app_config_dir()?, h.path().app_data_dir()?),
+            };
             let settings = settings::load(&config_dir);
             let shortcut = settings.shortcut.clone();
             app.manage(AppState {

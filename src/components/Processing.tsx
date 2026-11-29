@@ -75,7 +75,15 @@ export function Processing(props: { meeting: MeetingSummary; progress?: Progress
                 </span>
                 <span>
                   <div className="stage-name">{t(`processing.stage.${s}`)}</div>
-                  {state !== 'pending' && <div className="stage-detail">{t(`processing.detail.${s}`)}</div>}
+                  {state !== 'pending' && (
+                    <div className="stage-detail">
+                      {state === 'active' && s === 'writing-notes' && p?.part
+                        ? p.part[0] > p.part[1]
+                          ? t('processing.notesFinal')
+                          : t('processing.notesPart', { part: p.part[0], total: p.part[1] })
+                        : t(`processing.detail.${s}`)}
+                    </div>
+                  )}
                 </span>
                 <span className="stage-trail">{state === 'done' ? t('processing.done') : state === 'active' && frac != null && s !== 'writing-notes' ? `${Math.round(frac * 100)}%` : ''}</span>
               </li>

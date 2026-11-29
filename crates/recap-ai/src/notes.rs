@@ -158,10 +158,12 @@ pub fn notes_schema(with_title: bool) -> Value {
     let mut props = serde_json::Map::new();
     props.insert("actionItems".into(), json!({"type": "array", "items": item_schema()}));
     props.insert("decisions".into(), list.clone());
+    if !with_title { props.insert("proposals".into(), list.clone()); }
     props.insert("keyPoints".into(), list.clone());
     props.insert("openQuestions".into(), list);
     props.insert("summary".into(), json!({"type": "string"}));
     let mut req = vec!["actionItems", "decisions", "keyPoints", "openQuestions", "summary"];
+    if !with_title { req.insert(2, "proposals"); }
     if with_title { props.insert("title".into(), json!({"type": "string"})); req.push("title"); }
     json!({"type": "object", "properties": props, "required": req, "additionalProperties": false})
 }
@@ -175,6 +177,8 @@ pub struct Draft {
     pub decisions: Vec<String>,
     pub action_items: Vec<DraftItem>,
     pub open_questions: Vec<String>,
+    /// Map steps only: offers and suggestions not (yet) agreed in that part.
+    pub proposals: Vec<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -256,6 +260,18 @@ fn list(v: &Value, names: &[&str]) -> Vec<String> {
     }
 }
 
+fn items_of(v: &Value) -> Vec<DraftItem> {
+    match field(v, &["actionItems", "action_items", "tasks", "actions"]) {
+        Some(Value::Array(a)) => a.iter().filter_map(|x| {
+            let text = as_text(x);
+            if text.is_empty() { return None; }
+            let get = |names: &[&str]| field(x, names).map(as_text).unwrap_or_default();
+            Some(DraftItem { text, owner: get(&["owner", "assignee", "who", "responsible"]), due: get(&["due", "deadline", "dueDate", "when"]) })
+        }).collect(),
+        _ => vec![],
+    }
+}
+
 /// Lenient structural parse (accepts snake_case keys, string items, list-as-text) + validation.
 pub fn parse_draft(raw: &str, need_title: bool) -> std::result::Result<Draft, String> {
     let v = extract_json(raw)?;
@@ -265,15 +281,7 @@ pub fn parse_draft(raw: &str, need_title: bool) -> std::result::Result<Draft, St
         Some(x) => as_text(x),
         None => String::new(),
     };
-    let items = match field(&v, &["actionItems", "action_items", "tasks", "actions"]) {
-        Some(Value::Array(a)) => a.iter().filter_map(|x| {
-            let text = as_text(x);
-            if text.is_empty() { return None; }
-            let get = |names: &[&str]| field(x, names).map(as_text).unwrap_or_default();
-            Some(DraftItem { text, owner: get(&["owner", "assignee", "who", "responsible"]), due: get(&["due", "deadline", "dueDate", "when"]) })
-        }).collect(),
-        _ => vec![],
-    };
+    let items = items_of(&v);
     let d = Draft {
         title: field(&v, &["title"]).map(as_text).unwrap_or_default(),
         summary,
@@ -281,6 +289,7 @@ pub fn parse_draft(raw: &str, need_title: bool) -> std::result::Result<Draft, St
         decisions: list(&v, &["decisions"]),
         action_items: items,
         open_questions: list(&v, &["openQuestions", "open_questions", "questions"]),
+        proposals: list(&v, &["proposals", "offers", "suggestions"]),
     };
     if d.summary.is_empty() { return Err("\"summary\" is missing or empty".into()); }
     if need_title && d.title.is_empty() { return Err("\"title\" is missing or empty".into()); }
@@ -430,7 +439,8 @@ fn field_rules() -> &'static str {
 /// Literal JSON shape shown to the model. Needed where the schema is not enforced (Ollama ignores
 /// `format` when `think` is false — seen on 0.24 with qwen3.5; Gemini; LM Studio fallback).
 fn shape(with_title: bool) -> String {
-    format!(r#"{{"actionItems": [{{"text": "…", "owner": "… or empty", "due": "… or empty"}}], "decisions": ["…"], "keyPoints": ["…"], "openQuestions": ["…"], "summary": "…"{}}}"#,
+    format!(r#"{{"actionItems": [{{"text": "…", "owner": "… or empty", "due": "… or empty"}}], "decisions": ["…"], {}"keyPoints": ["…"], "openQuestions": ["…"], "summary": "…"{}}}"#,
+        if with_title { "" } else { r#""proposals": ["…"], "# },
         if with_title { r#", "title": "…""# } else { "" })
 }
 
@@ -440,7 +450,13 @@ fn system_final(lang_name: &str, code: &str) -> String {
 }
 
 fn system_partial(lang_name: &str, code: &str) -> String {
-    format!("You are an expert executive assistant taking notes on one part of a longer meeting. Capture everything that matters from this part so the final minutes can be written from your notes alone.\n\n{}\n\nFields: actionItems (text, owner or \"\", due or \"\" — as stated, never guessed; include small commitments), decisions (every agreement: scope, price and payment, dates, meetings, responsibilities), keyPoints (other important facts and figures), openQuestions (only what is still open at the end of this part), summary (2–4 sentences on what this part covered and concluded).\n\nReturn only one JSON object, exactly in this shape (every action item is an object with text, owner and due):\n{}",
+    format!("You are an expert executive assistant taking notes on one part of a longer meeting. Capture everything that matters from this part so the final minutes can be written from your notes alone.\n\n{}\n\nFields:
+- actionItems: every task someone committed to in this part (text; owner or \"\"; due or \"\" — as stated, never guessed). Include small commitments.
+- decisions: only what the people explicitly agreed to in this part (someone proposed it and the others accepted, or it was confirmed): scope, price and payment, dates, meetings, responsibilities, with the agreed figures. Usually 0–3 per part.
+- proposals: offers, suggestions, ideas, price quotes and plans that were discussed but not clearly agreed in this part, each with who proposed it. A later part may still accept them.
+- keyPoints: the other important facts, needs, problems, constraints and figures (each figure with what it means, e.g. \"the old system costs about 300 € a month\"). 4–10 items.
+- openQuestions: what is still unknown, unresolved or to be checked at the end of this part, as short questions, with who will find out if that was said.
+- summary: 2–4 sentences on what this part covered and concluded.\n\nReturn only one JSON object, exactly in this shape (every action item is an object with text, owner and due):\n{}",
         rules(lang_name, code), shape(false))
 }
 
@@ -459,6 +475,7 @@ fn render_partials(parts: &[(f64, f64, Draft)]) -> String {
         let sec = |s: &mut String, t: &str, v: &[String]| if !v.is_empty() { s.push_str(&format!("{t}:\n")); for x in v { s.push_str(&format!("- {x}\n")); } };
         sec(&mut s, "Key points", &d.key_points);
         sec(&mut s, "Decisions", &d.decisions);
+        sec(&mut s, "Proposals (not agreed in this part)", &d.proposals);
         if !d.action_items.is_empty() {
             s.push_str("Action items:\n");
             for a in &d.action_items {
@@ -572,6 +589,185 @@ fn debug_dump(kind: &str, raw: &str) {
     }
 }
 
+// ---------------------------------------------------------------- long meetings: consolidation
+
+/// Partial notes of one stretch of the meeting, rendered with its time range for a reduce prompt.
+fn render_section(parts: &[(f64, f64, Draft)], title: &str, pick: impl Fn(&Draft) -> Vec<String>) -> String {
+    let mut s = String::new();
+    for (i, (a, b, d)) in parts.iter().enumerate() {
+        let v = pick(d);
+        if v.is_empty() { continue; }
+        s.push_str(&format!("Part {} ({}–{}) {title}:\n", i + 1, fmt_time(*a), fmt_time(*b)));
+        for x in v { s.push_str(&format!("- {x}\n")); }
+    }
+    if s.is_empty() { format!("{title}: none\n") } else { s }
+}
+
+fn item_line(a: &DraftItem) -> String {
+    let or = |x: &str| if x.is_empty() { "\"\"".to_string() } else { x.to_string() };
+    format!("{} | owner: {} | due: {}", a.text, or(&a.owner), or(&a.due))
+}
+
+/// Near-duplicate test for list items (same content words, ignoring order and short words).
+pub fn similar(a: &str, b: &str) -> bool {
+    let set = |s: &str| words(s).into_iter().filter(|w| w.chars().count() > 3 || w.chars().all(|c| c.is_ascii_digit())).collect::<std::collections::BTreeSet<_>>();
+    let (x, y) = (set(a), set(b));
+    if x.is_empty() || y.is_empty() { return x == y; }
+    let inter = x.iter().filter(|w| y.iter().any(|v| word_match(w, v))).count();
+    inter * 10 >= x.len().max(y.len()) * 7
+}
+
+/// Drop items that repeat an earlier one (keeps the first, which is usually the fuller wording
+/// only when it is not shorter: the longer of two near-duplicates wins).
+pub fn dedupe_similar(v: Vec<String>) -> Vec<String> {
+    let mut out: Vec<String> = vec![];
+    for x in v {
+        match out.iter().position(|o| similar(o, &x)) {
+            Some(i) => { if x.len() > out[i].len() { out[i] = x; } }
+            None => out.push(x),
+        }
+    }
+    out
+}
+
+/// One JSON request with a fixed shape, validated by `check`, repaired once.
+#[allow(clippy::too_many_arguments)]
+async fn ask_obj(p: &Provider, system: String, user: String, schema: Value, shape: &str, out_tokens: u32, lang_code: &str, lang_name: &str,
+    check: impl Fn(&Value) -> std::result::Result<String, String>) -> Result<Value> {
+    let mut req = LlmRequest::new(system, vec![Msg::user(user)]);
+    req.json_schema = Some(schema.clone());
+    req.max_tokens = out_tokens;
+    req.temperature = Some(0.1);
+    req.num_ctx = Some(num_ctx_for(req.system.len() + req.messages[0].content.len(), out_tokens));
+    let raw = http::complete(p, &req, &mut |_t: &str| {}).await?;
+    debug_dump("consolidate", &raw);
+    let problem = match extract_json(&raw).and_then(|v| check(&v).map(|sample| (v, sample))) {
+        Ok((v, sample)) if sample.trim().is_empty() || lang::looks_like(&sample, lang_code) => return Ok(v),
+        Ok(_) => format!("the text is not written in {lang_name}"),
+        Err(e) => e,
+    };
+    let mut fix = LlmRequest::new(format!("You fix JSON produced by another assistant. Return only the corrected, complete JSON object in exactly this shape:\n{shape}\nAll text values in {lang_name}. Keep the content; do not add facts."),
+        vec![Msg::user(format!("Problem: {problem}.\n\nAnswer to fix:\n{}", http::truncate(&raw, 60_000)))]);
+    fix.json_schema = Some(schema);
+    fix.max_tokens = out_tokens;
+    fix.num_ctx = Some(num_ctx_for(raw.len() + 2000, out_tokens));
+    let raw2 = http::complete(p, &fix, &mut |_t: &str| {}).await?;
+    debug_dump("consolidate-repair", &raw2);
+    let v = extract_json(&raw2).map_err(|e| Error::Parse(format!("{e} (after one repair attempt)")))?;
+    check(&v).map_err(|e| Error::Parse(format!("{e} (after one repair attempt)")))?;
+    Ok(v)
+}
+
+fn obj_schema(fields: &[(&str, Value)]) -> Value {
+    let mut props = serde_json::Map::new();
+    for (k, v) in fields { props.insert((*k).into(), v.clone()); }
+    json!({"type": "object", "properties": props, "required": fields.iter().map(|f| f.0).collect::<Vec<_>>(), "additionalProperties": false})
+}
+
+/// Final notes of a long meeting from its per-part notes, in three focused requests that a small
+/// local model handles far better than one big one:
+/// 1. outcomes: decisions (only what was finally agreed) and action items, deduplicated;
+/// 2. facts: key points and every question still open (given the decisions, so answered ones go);
+/// 3. summary and title, written from 1 and 2.
+async fn consolidate(p: &Provider, head: &str, parts: &[(f64, f64, Draft)], code: &str, name: &str,
+    progress: &mut (dyn FnMut(NotesProgress) + Send)) -> Result<Draft> {
+    let arr = json!({"type": "array", "items": {"type": "string"}});
+    let rules = rules(name, code);
+    let n = parts.len();
+
+    // 1. outcomes
+    let src = format!("{}\n{}\n{}",
+        render_section(parts, "agreed", |d| d.decisions.clone()),
+        render_section(parts, "proposed, not agreed in that part", |d| d.proposals.clone()),
+        render_section(parts, "action items (text | owner | due)", |d| d.action_items.iter().map(item_line).collect()));
+    let shape_a = r#"{"decisions": ["…"], "actionItems": [{"text": "…", "owner": "… or empty", "due": "… or empty"}]}"#;
+    let system = format!("You are an expert executive assistant writing the final minutes of a long meeting from notes taken on its {n} consecutive parts.\n\n{rules}\n\n\
+        Task: write the final decisions and action items of the whole meeting.\n\
+        - decisions: only what was finally agreed. Merge items that describe the same agreement into one complete sentence with all its agreed terms (amounts, payment terms such as deposits, instalments and invoicing, dates, conditions). A proposal becomes a decision only if a later part shows it was accepted; when terms changed, keep only the final ones. Leave out ideas, plans, opinions, estimates and offers nobody accepted. Usually 3–8 items; fewer is better than invented ones.\n\
+        - actionItems: every distinct task someone committed to, once each (merge duplicates, keep the most specific wording). owner and due only as stated in the notes, else \"\".\n\n\
+        Return only one JSON object in exactly this shape:\n{shape_a}");
+    let schema_a = obj_schema(&[("decisions", arr.clone()), ("actionItems", json!({"type": "array", "items": item_schema()}))]);
+    let user = format!("{head}\n{src}\nWrite the final decisions and action items as JSON in {name}.");
+    let a = ask_obj(p, system, user, schema_a, shape_a, 2500, code, name, |v| {
+        if !v.is_object() { return Err("the answer is not a JSON object".into()); }
+        Ok(list(v, &["decisions"]).join(" "))
+    }).await?;
+    let decisions = dedupe_similar(list(&a, &["decisions"]));
+    let mut seen = std::collections::HashSet::new();
+    let mut action_items: Vec<DraftItem> = items_of(&a).into_iter().filter(|x| seen.insert(words(&x.text).join(" "))).collect();
+    // near-duplicates: keep the more specific one
+    let mut i = 0;
+    while i < action_items.len() {
+        if let Some(j) = (0..i).find(|&j| similar(&action_items[j].text, &action_items[i].text)) {
+            let x = action_items.remove(i);
+            let y = &mut action_items[j];
+            if x.text.len() > y.text.len() { y.text = x.text; }
+            if y.owner.is_empty() { y.owner = x.owner; }
+            if y.due.is_empty() { y.due = x.due; }
+        } else { i += 1; }
+    }
+    progress(NotesProgress::Writing { tokens: 1 });
+
+    // 2. facts and open questions
+    let mut decided = String::new();
+    for d in &decisions { decided.push_str(&format!("- {d}\n")); }
+    let src = format!("{}\n{}\nFinal decisions of the meeting:\n{}",
+        render_section(parts, "key points", |d| d.key_points.clone()),
+        render_section(parts, "open questions", |d| d.open_questions.clone()),
+        if decided.is_empty() { "none\n".into() } else { decided.clone() });
+    let shape_b = r#"{"keyPoints": ["…"], "openQuestions": ["…"]}"#;
+    let system = format!("You are an expert executive assistant writing the final minutes of a long meeting from notes taken on its {n} consecutive parts.\n\n{rules}\n\n\
+        Task: write the key points and the open questions of the whole meeting.\n\
+        - keyPoints: 6–10 self-contained statements of the most important facts, needs, problems, risks and figures (keep the numbers with what they mean). Merge duplicates; later parts override earlier ones. Do not repeat the final decisions.\n\
+        - openQuestions: every question that is still open at the end of the meeting: things to find out, confirm, decide or deliver information about later, unresolved risks. Merge duplicates. Drop a question only if a later part or a final decision answered it. Add who will find out if that was said. Short questions, usually 3–8.\n\n\
+        Return only one JSON object in exactly this shape:\n{shape_b}");
+    let schema_b = obj_schema(&[("keyPoints", arr.clone()), ("openQuestions", arr)]);
+    let user = format!("{head}\n{src}\nWrite the key points and open questions as JSON in {name}.");
+    let b = ask_obj(p, system, user, schema_b, shape_b, 2500, code, name, |v| {
+        if !v.is_object() { return Err("the answer is not a JSON object".into()); }
+        let k = list(v, &["keyPoints", "key_points"]);
+        if k.is_empty() { return Err("\"keyPoints\" is empty".into()); }
+        Ok(k.join(" "))
+    }).await?;
+    let key_points: Vec<String> = dedupe_similar(list(&b, &["keyPoints", "key_points"]))
+        .into_iter().filter(|k| !decisions.iter().any(|d| similar(d, k))).collect();
+    let mut open_questions = dedupe_similar(list(&b, &["openQuestions", "open_questions", "questions"]));
+    if open_questions.is_empty() {
+        // The model dropped them all: keep the last part's still-open questions rather than none.
+        open_questions = dedupe_similar(parts.last().map(|x| x.2.open_questions.clone()).unwrap_or_default());
+    }
+    progress(NotesProgress::Writing { tokens: 2 });
+
+    // 3. summary and title
+    let mut src = String::new();
+    for (i, (s0, e0, d)) in parts.iter().enumerate() {
+        src.push_str(&format!("Part {} ({}–{}): {}\n", i + 1, fmt_time(*s0), fmt_time(*e0), d.summary));
+    }
+    let bullets = |t: &str, v: &[String]| if v.is_empty() { String::new() } else { format!("{t}:\n{}", v.iter().map(|x| format!("- {x}\n")).collect::<String>()) };
+    src.push_str(&format!("\n{}{}{}{}", bullets("Final decisions", &decisions),
+        bullets("Action items", &action_items.iter().map(|x| x.text.clone()).collect::<Vec<_>>()),
+        bullets("Key points", &key_points), bullets("Open questions", &open_questions)));
+    let shape_c = r#"{"summary": "…", "title": "…"}"#;
+    let system = format!("You are an expert executive assistant writing the final minutes of a long meeting.\n\n{rules}\n\n\
+        Task: write the summary and the title from the notes below.\n\
+        - summary: 4–6 sentences of flowing prose in the past tense: who met and why, what was discussed, the main outcomes (scope, money, dates, agreements) and what happens next. No lists.\n\
+        - title: specific, 3–8 words, names the subject (client, project or topic). No date, no words like \"Meeting notes\" or \"Minutes\".\n\n\
+        Return only one JSON object in exactly this shape:\n{shape_c}");
+    let schema_c = obj_schema(&[("summary", json!({"type": "string"})), ("title", json!({"type": "string"}))]);
+    let user = format!("{head}\n{src}\nWrite the summary and title as JSON in {name}.");
+    let c = ask_obj(p, system, user, schema_c, shape_c, 1200, code, name, |v| {
+        let s = field(v, &["summary"]).map(as_text).unwrap_or_default();
+        if s.is_empty() { return Err("\"summary\" is missing or empty".into()); }
+        if field(v, &["title"]).map(as_text).unwrap_or_default().is_empty() { return Err("\"title\" is missing or empty".into()); }
+        Ok(s)
+    }).await?;
+    Ok(Draft {
+        title: field(&c, &["title"]).map(as_text).unwrap_or_default(),
+        summary: field(&c, &["summary"]).map(as_text).unwrap_or_default(),
+        key_points, decisions, action_items, open_questions, proposals: vec![],
+    })
+}
+
 /// Generate notes. See [`generate_notes_with_progress`].
 pub async fn generate_notes(transcript: &Transcript, opts: &NotesOptions) -> Result<Notes> {
     generate_notes_with_progress(transcript, opts, &mut |_p| {}).await
@@ -630,10 +826,8 @@ pub async fn generate_notes_with_progress(transcript: &Transcript, opts: &NotesO
             parts = next;
         }
         progress(NotesProgress::Writing { tokens: 0 });
-        let user = format!("{head}\nThe meeting was long, so it was noted in {} consecutive parts. Notes per part, in order:\n\n{}\nWrite the final minutes of the whole meeting as JSON in {name}. Curate, do not concatenate: merge near-duplicates into one item; requirements, facts and figures go to keyPoints and only real agreements to decisions (at most about 8 of each); keep only action items someone explicitly committed to, each once, with its owner and deadline. When a later part changes or answers something from an earlier part, use the later version (an answered question is no longer open).",
-            parts.len(), render_partials(&parts));
-        let src = format!("Notes per part of the meeting, in order:\n\n{}", render_partials(&parts));
-        (ask_draft(p, system_final(&name, &code), user, true, &code, &name, 3000, opts.thorough, progress, true).await?, src)
+        let d = consolidate(p, &head, &parts, &code, &name, progress).await?;
+        (d, format!("Notes per part of the meeting, in order:\n\n{}", render_partials(&parts)))
     };
     let draft = if opts.review {
         progress(NotesProgress::Reviewing);
@@ -829,7 +1023,7 @@ mod tests {
                 DraftItem { text: "Poslať zmluvu".into(), owner: "Marek".into(), due: "do pondelka".into() },
                 DraftItem { text: "Poslať  zmluvu".into(), owner: "Marek".into(), due: "".into() },
                 DraftItem { text: "Zavolať".into(), owner: "Všetci".into(), due: "Trvalo".into() },
-            ], open_questions: vec![] };
+            ], open_questions: vec![], proposals: vec![] };
         let n = finalize(d, &t, &o, "sk");
         assert_eq!(n.participants, vec!["Marek", "Tomáš", "S3", "Martina Kováčová"]);
         assert_eq!(n.date, "2026-11-26");
@@ -850,6 +1044,9 @@ mod tests {
         assert_eq!(s["required"].as_array().unwrap().len(), 6);
         assert_eq!(s["additionalProperties"], false);
         assert!(notes_schema(false)["properties"].get("title").is_none());
+        let ps = notes_schema(false);
+        let partial: Vec<&str> = ps["required"].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
+        assert_eq!(partial, ["actionItems", "decisions", "proposals", "keyPoints", "openQuestions", "summary"]);
         let keys: Vec<&String> = s["properties"].as_object().unwrap().keys().collect();
         assert_eq!(keys, ["actionItems", "decisions", "keyPoints", "openQuestions", "summary", "title"], "details before summary/title");
         let item: Vec<&String> = s["properties"]["actionItems"]["items"]["properties"].as_object().unwrap().keys().collect();
@@ -857,6 +1054,16 @@ mod tests {
         assert_eq!(num_ctx_for(24_000, 3000), 14336);
         assert_eq!(num_ctx_for(100, 500), 8192);
         assert_eq!(num_ctx_for(1_000_000, 3000), 32768);
+    }
+
+    #[test]
+    fn near_duplicates() {
+        assert!(similar("Záloha 2 000 € sa zaplatí vopred.", "Vopred sa zaplatí záloha 2 000 €"));
+        assert!(!similar("Záloha 2 000 € sa zaplatí vopred.", "Faktúru vystaví účtovníčka."));
+        let v = dedupe_similar(vec!["Poslať klientovi zmluvu".into(), "Faktúra do piatku".into(), "Poslať podpísanú zmluvu klientovi".into()]);
+        assert_eq!(v, vec!["Poslať podpísanú zmluvu klientovi", "Faktúra do piatku"]);
+        let d = parse_draft(r#"{"summary":"S","proposals":["Cena 5 000 €"],"decisions":[]}"#, false).unwrap();
+        assert_eq!(d.proposals, vec!["Cena 5 000 €"]);
     }
 
     #[test]
