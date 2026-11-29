@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" width="300" height="72" role="img"><title>Afterword</title>
+<g transform="translate(0,8) scale(0.0625) translate(-64,-64)"><defs><linearGradient id="awbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C8EFF"/><stop offset="1" stop-color="#1757E0"/></linearGradient></defs>
+<rect x="64" y="64" width="896" height="896" rx="200" fill="url(#awbg)"/>
+<rect x="262" y="214" width="500" height="596" rx="64" fill="#fff"/>
+<g fill="#1F63F0"><rect x="330" y="340" width="40" height="120" rx="20"/><rect x="400" y="290" width="40" height="220" rx="20"/><rect x="470" y="320" width="40" height="160" rx="20"/><rect x="540" y="270" width="40" height="260" rx="20"/><rect x="610" y="330" width="40" height="140" rx="20"/></g>
+<g fill="#B9C9EC"><rect x="330" y="600" width="364" height="34" rx="17"/><rect x="330" y="672" width="250" height="34" rx="17"/></g></g>
+<text x="70" y="50" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI Variable Display','Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="40" font-weight="600" letter-spacing="-0.8" fill="#F5F5F7">afterword</text></svg>

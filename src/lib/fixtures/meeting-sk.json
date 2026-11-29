@@ -1,0 +1,63 @@
+{
+  "id": "2026-11-27-1430-fitko",
+  "createdAt": "2026-11-27T14:30:00Z",
+  "source": { "kind": "file", "path": "C:\\Users\\demo\\Downloads\\porada-fitko-27-11.m4a" },
+  "audioPath": "audio.m4a",
+  "status": "ready",
+  "chat": [],
+  "transcript": {
+    "language": "sk",
+    "durationSec": 2472,
+    "speakers": { "S1": "Martina", "S2": "Tomáš", "S3": "Speaker 3" },
+    "segments": [
+      { "id": "s1", "speaker": "S1", "start": 4.2, "end": 19.8, "text": "Dobre, tak poďme na to. Dnes potrebujeme uzavrieť dátum spustenia aplikácie Fitko a rozdeliť si, kto čo pripraví do konca mesiaca." },
+      { "id": "s2", "speaker": "S2", "start": 21.0, "end": 44.6, "text": "Z vývoja je stav taký, že platby sú hotové, ale ešte nám chýba obnovenie predplatného cez Apple. To je reálne tak týždeň práce, ak nič nevyskočí." },
+      { "id": "s3", "speaker": "S3", "start": 46.1, "end": 63.5, "text": "Kampaň máme rozbehnutú na pätnásteho januára. Ak sa to posunie, musím to vedieť najneskôr do piatku, lebo influencerky majú termíny pevne dané." },
+      { "id": "s4", "speaker": "S1", "start": 65.0, "end": 88.2, "text": "Navrhujem, aby sme držali pätnásty január ako pevný dátum a obnovenie predplatného dali do prvej aktualizácie. Tomáš, je to technicky v poriadku?" },
+      { "id": "s5", "speaker": "S2", "start": 89.4, "end": 118.0, "text": "Technicky áno, ale potom musíme mať v appke jasne napísané, že ročné predplatné príde neskôr. Inak nám Apple môže review vrátiť." },
+      { "id": "s6", "speaker": "S3", "start": 119.2, "end": 141.9, "text": "To mi vyhovuje. Do landing page dám len mesačný plán a ročný pridáme, keď bude hotový. Aspoň budeme mať čo ohlásiť v druhej vlne." },
+      { "id": "s7", "speaker": "S1", "start": 143.5, "end": 170.0, "text": "Výborne. Ďalšia vec je TestFlight. Chcem, aby sme mali aspoň tridsať beta testerov pred spustením, ideálne z našej komunity na Instagrame." },
+      { "id": "s8", "speaker": "S2", "start": 171.3, "end": 196.4, "text": "Build pre TestFlight viem pripraviť do stredy. Potrebujem ale finálne texty pre onboarding, inak tam budú placeholdery." },
+      { "id": "s9", "speaker": "S3", "start": 197.8, "end": 224.0, "text": "Texty pošlem zajtra do obeda. Mám ich už napísané, len ich musí ešte prejsť Martina." },
+      { "id": "s10", "speaker": "S1", "start": 225.6, "end": 251.2, "text": "Dobre, pozriem sa na ne zajtra ráno. A čo cena? Stále sme pri šiestich deväťdesiatdeväť mesačne?" },
+      { "id": "s11", "speaker": "S3", "start": 252.9, "end": 284.4, "text": "Podľa prieskumu by ľudia zniesli aj osem eur, ale na štart by som išla nižšie a cenu zdvihla po prvom kvartáli, keď budeme mať recenzie." },
+      { "id": "s12", "speaker": "S2", "start": 286.0, "end": 305.7, "text": "Za mňa je to jedno, cena sa mení v App Store Connect za päť minút. Len to nechcem meniť týždeň po spustení." },
+      { "id": "s13", "speaker": "S1", "start": 307.1, "end": 333.0, "text": "Tak ostávame pri šiestich deväťdesiatdeväť a k cene sa vrátime v apríli. Ešte otvorená vec je podpora v češtine. Máme na to kapacitu?" },
+      { "id": "s14", "speaker": "S3", "start": 334.4, "end": 358.8, "text": "Úprimne neviem. Preklad by sme vedeli zaplatiť, ale kto bude odpovedať na maily? To by som nechala na budúci týždeň." },
+      { "id": "s15", "speaker": "S2", "start": 360.2, "end": 381.5, "text": "Technicky je lokalizácia pripravená, takže stačí dodať súbory s textami. Na mojej strane to nie je blokujúce." },
+      { "id": "s16", "speaker": "S1", "start": 383.0, "end": 412.6, "text": "Dobre, zhrniem to. Pätnásty január platí, ročné predplatné ide do prvej aktualizácie, cena šesť deväťdesiatdeväť. Tomáš robí TestFlight build do stredy, texty prídu zajtra." },
+      { "id": "s17", "speaker": "S3", "start": 414.0, "end": 429.3, "text": "A ja do piatku potvrdím influencerkám termín. Super, ďakujem." },
+      { "id": "s18", "speaker": "S2", "start": 430.5, "end": 438.9, "text": "Ďakujem, dovidenia." }
+    ]
+  },
+  "notes": {
+    "title": "Spustenie aplikácie Fitko",
+    "date": "2026-11-27",
+    "participants": ["Martina", "Tomáš", "Speaker 3"],
+    "summary": "Tím potvrdil 15. január ako pevný dátum spustenia aplikácie Fitko. Obnovenie ročného predplatného cez Apple sa nestihne, preto pôjde do prvej aktualizácie a pri štarte bude dostupný len mesačný plán. Cena ostáva 6,99 € mesačne a prehodnotí sa v apríli podľa recenzií. Pred spustením chce tím aspoň 30 beta testerov z komunity na Instagrame.",
+    "keyPoints": [
+      "Platby sú hotové, obnovenie predplatného cez Apple potrebuje ešte približne týždeň práce.",
+      "Marketingová kampaň je naplánovaná na 15. január a termíny influencerov sú pevné.",
+      "V aplikácii musí byť jasne uvedené, že ročné predplatné príde neskôr, inak hrozí zamietnutie v App Review.",
+      "Prieskum ukazuje ochotu platiť až 8 €, štart však bude s nižšou cenou."
+    ],
+    "decisions": [
+      "Dátum spustenia ostáva 15. január.",
+      "Ročné predplatné pôjde do prvej aktualizácie po spustení.",
+      "Cena pri štarte je 6,99 € mesačne, ďalšia revízia v apríli."
+    ],
+    "actionItems": [
+      { "id": "a1", "text": "Poslať finálne texty pre onboarding", "owner": "Speaker 3", "due": "2026-11-28", "done": true },
+      { "id": "a2", "text": "Skontrolovať texty pre onboarding", "owner": "Martina", "due": "2026-11-28", "done": false },
+      { "id": "a3", "text": "Pripraviť build pre TestFlight", "owner": "Tomáš", "due": "2026-12-02", "done": false },
+      { "id": "a4", "text": "Potvrdiť influencerom termín kampane 15. januára", "owner": "Speaker 3", "due": "2026-12-04", "done": false },
+      { "id": "a5", "text": "Získať aspoň 30 beta testerov z komunity na Instagrame", "owner": "Martina", "done": false }
+    ],
+    "openQuestions": [
+      "Má tím kapacitu na zákaznícku podporu v češtine?",
+      "Kedy presne bude hotové obnovenie ročného predplatného?"
+    ],
+    "language": "sk",
+    "model": "llama3.1:8b"
+  }
+}

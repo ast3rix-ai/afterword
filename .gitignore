@@ -1,0 +1,24 @@
+node_modules/
+dist/
+target/
+*.log
+.DS_Store
+*.tsbuildinfo
+src-tauri/gen/schemas/
+crates/*/target/
+assets/screens/_tmp/
+
+# recap-engine: sidecar binaries, downloaded models, generated scratch
+crates/recap-engine/binaries/
+crates/recap-engine/.data/
+tests/fixtures/*.work/
+.work/
+
+# integration: scratch, private test material and downloaded binaries never go in git
+tests/out/
+.data/
+**/.data/
+.work/
+binaries/
+src-tauri/binaries/
+crates/recap-engine/binaries/

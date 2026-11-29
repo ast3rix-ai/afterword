@@ -1,0 +1,83 @@
+/* Export as PDF: the notes document only, set as a clean printed page. */
+@page {
+  size: A4;
+  margin: 18mm 18mm 20mm;
+}
+@media print {
+  :root {
+    color-scheme: light;
+    --text: #111;
+    --text-2: #444;
+    --text-3: #666;
+    --line: #ddd;
+    --line-strong: #bbb;
+    --fill: #f2f2f2;
+    --accent: #1f63f0;
+    --surface: #fff;
+  }
+  html,
+  body,
+  #root,
+  .app,
+  .view,
+  .meeting,
+  .doc-scroll {
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+    background: #fff !important;
+  }
+  .titlebar,
+  .inspector,
+  .toast-layer,
+  .scrim,
+  .busy-banner,
+  .doc-foot .btn,
+  .no-print {
+    display: none !important;
+  }
+  .doc {
+    max-width: none;
+    padding: 0;
+    opacity: 1 !important;
+  }
+  .doc-title {
+    font-size: 24pt;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-summary {
+    font-size: 11.5pt;
+  }
+  .doc h2 {
+    font-size: 13pt;
+    margin-top: 20pt;
+    break-after: avoid;
+  }
+  .points li,
+  .iconlist li,
+  .todo-text {
+    font-size: 10.5pt;
+  }
+  .todo,
+  .points li,
+  .iconlist li {
+    break-inside: avoid;
+  }
+  .person {
+    background: none;
+    border: 0.5pt solid #ccc;
+  }
+  .avatar {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .check[aria-checked="true"] {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

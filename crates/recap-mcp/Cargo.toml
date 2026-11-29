@@ -1,0 +1,17 @@
+[package]
+name = "recap-mcp"
+version = "0.1.0"
+edition = "2021"
+description = "Afterword MCP server (stdio): lets Claude and other MCP clients read the user's meetings and queue transcriptions."
+
+[[bin]]
+name = "afterword-mcp"
+path = "src/main.rs"
+
+[dependencies]
+recap-core = { path = "../recap-core" }
+recap-ai = { path = "../recap-ai" }
+rmcp = { version = "3", default-features = false, features = ["base64", "macros", "server", "transport-io"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-std", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

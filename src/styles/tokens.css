@@ -1,0 +1,124 @@
+/* Afterword design tokens. One accent, neutral greys, light and dark follow the OS.
+   [data-theme] overrides exist only for review (?theme=dark) and print. */
+:root {
+  color-scheme: light dark;
+  --font: "Segoe UI Variable Text", "Segoe UI Variable", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Variable", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --t-fast: 140ms;
+  --t-med: 220ms;
+
+  --r-sm: 7px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+
+  /* light */
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --inspector: #f7f7f9;
+  --fill: rgba(0, 0, 0, 0.04);
+  --fill-2: rgba(0, 0, 0, 0.07);
+  --fill-3: rgba(0, 0, 0, 0.1);
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.15);
+  --text: #1d1d1f;
+  --text-2: #55555c;
+  --text-3: #6e6e76;
+  --accent: #1f63f0;
+  --accent-hover: #1854d4;
+  --accent-soft: rgba(31, 99, 240, 0.1);
+  --accent-text: #1a59de;
+  --on-accent: #ffffff;
+  --red: #e0352b;
+  --red-text: #c42b1c;
+  --red-soft: rgba(224, 53, 43, 0.1);
+  --scrim: rgba(20, 20, 24, 0.26);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06), 0 0 0 0.5px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 28px 72px -16px rgba(0, 0, 0, 0.32), 0 6px 18px rgba(0, 0, 0, 0.08);
+  --selection: rgba(31, 99, 240, 0.2);
+
+  --spk-0: #13867a;
+  --spk-1: #7550d0;
+  --spk-2: #bf5e08;
+  --spk-3: #c4356a;
+  --spk-4: #3a8429;
+  --spk-5: #2577b8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171719;
+    --surface: #1e1e21;
+    --surface-raised: #2a2a2e;
+    --inspector: #1a1a1d;
+    --fill: rgba(255, 255, 255, 0.055);
+    --fill-2: rgba(255, 255, 255, 0.09);
+    --fill-3: rgba(255, 255, 255, 0.13);
+    --line: rgba(255, 255, 255, 0.075);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --text: #f2f2f5;
+    --text-2: #b4b4bc;
+    --text-3: #92929b;
+    --accent: #3f86ff;
+    --accent-hover: #5c98ff;
+    --accent-soft: rgba(63, 134, 255, 0.17);
+    --accent-text: #7aa9ff;
+    --red: #ff4f45;
+    --red-text: #ff6a61;
+    --red-soft: rgba(255, 79, 69, 0.15);
+    --scrim: rgba(0, 0, 0, 0.45);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.04);
+    --shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(255, 255, 255, 0.07);
+    --shadow-lg: 0 30px 80px -16px rgba(0, 0, 0, 0.7), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+    --selection: rgba(63, 134, 255, 0.35);
+    --spk-0: #3cc4b2;
+    --spk-1: #a98cf6;
+    --spk-2: #f29a52;
+    --spk-3: #f47ea8;
+    --spk-4: #79c763;
+    --spk-5: #62b5f2;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #171719;
+  --surface: #1e1e21;
+  --surface-raised: #2a2a2e;
+  --inspector: #1a1a1d;
+  --fill: rgba(255, 255, 255, 0.055);
+  --fill-2: rgba(255, 255, 255, 0.09);
+  --fill-3: rgba(255, 255, 255, 0.13);
+  --line: rgba(255, 255, 255, 0.075);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text: #f2f2f5;
+  --text-2: #b4b4bc;
+  --text-3: #92929b;
+  --accent: #3f86ff;
+  --accent-hover: #5c98ff;
+  --accent-soft: rgba(63, 134, 255, 0.17);
+  --accent-text: #7aa9ff;
+  --red: #ff4f45;
+  --red-text: #ff6a61;
+  --red-soft: rgba(255, 79, 69, 0.15);
+  --scrim: rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.04);
+  --shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(255, 255, 255, 0.07);
+  --shadow-lg: 0 30px 80px -16px rgba(0, 0, 0, 0.7), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --selection: rgba(63, 134, 255, 0.35);
+  --spk-0: #3cc4b2;
+  --spk-1: #a98cf6;
+  --spk-2: #f29a52;
+  --spk-3: #f47ea8;
+  --spk-4: #79c763;
+  --spk-5: #62b5f2;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}

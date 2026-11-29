@@ -1,0 +1,107 @@
+﻿{
+    "language":  "en",
+    "durationSec":  66.36,
+    "voices":  {
+                   "A":  "Microsoft David",
+                   "B":  "Microsoft Zira",
+                   "C":  "Microsoft Mark"
+               },
+    "turns":  [
+                  {
+                      "speaker":  "A",
+                      "start":  0,
+                      "end":  5.244,
+                      "text":  "Good morning everyone. Let us start with the budget for the new office in Bratislava."
+                  },
+                  {
+                      "speaker":  "B",
+                      "start":  5.694,
+                      "end":  12.232,
+                      "text":  "Thanks. The quote from the contractor came in at forty two thousand euros, which is higher than we planned."
+                  },
+                  {
+                      "speaker":  "C",
+                      "start":  12.482,
+                      "end":  13.248,
+                      "text":  "How much higher?"
+                  },
+                  {
+                      "speaker":  "B",
+                      "start":  13.598,
+                      "end":  17.399,
+                      "text":  "About fifteen percent. Most of it is the electrical work."
+                  },
+                  {
+                      "speaker":  "A",
+                      "start":  17.999,
+                      "end":  20.421,
+                      "text":  "Can we ask for a second quote before Friday?"
+                  },
+                  {
+                      "speaker":  "C",
+                      "start":  20.721,
+                      "end":  25.879,
+                      "text":  "Yes, I know two other companies. I will call them today and send you the numbers tomorrow."
+                  },
+                  {
+                      "speaker":  "B",
+                      "start":  26.079,
+                      "end":  26.499,
+                      "text":  "Great."
+                  },
+                  {
+                      "speaker":  "A",
+                      "start":  27.299,
+                      "end":  33.427,
+                      "text":  "Next topic is the hiring plan. We still need one designer and one developer for the spring launch."
+                  },
+                  {
+                      "speaker":  "C",
+                      "start":  33.827,
+                      "end":  37.665,
+                      "text":  "I would start with the developer. The design work can wait until March."
+                  },
+                  {
+                      "speaker":  "B",
+                      "start":  37.965,
+                      "end":  42.263,
+                      "text":  "I disagree a little. Without the designs the developer has nothing to build."
+                  },
+                  {
+                      "speaker":  "A",
+                      "start":  42.763,
+                      "end":  48.163,
+                      "text":  "Fair point. Let us post both roles this week and decide after the first interviews."
+                  },
+                  {
+                      "speaker":  "C",
+                      "start":  48.413,
+                      "end":  49.467,
+                      "text":  "Okay, agreed."
+                  },
+                  {
+                      "speaker":  "B",
+                      "start":  50.167,
+                      "end":  55.248,
+                      "text":  "One more thing. The client asked whether we can move the demo to the twelfth of December."
+                  },
+                  {
+                      "speaker":  "A",
+                      "start":  55.648,
+                      "end":  60.393,
+                      "text":  "That works for me. Please confirm it with them and update the calendar invite."
+                  },
+                  {
+                      "speaker":  "C",
+                      "start":  60.743,
+                      "end":  62.397,
+                      "text":  "I will prepare the slides for the demo."
+                  },
+                  {
+                      "speaker":  "A",
+                      "start":  62.897,
+                      "end":  66.36,
+                      "text":  "Perfect. Thank you all, see you next week."
+                  }
+              ]
+}

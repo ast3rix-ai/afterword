@@ -1,0 +1,10 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "resources": {
+      "binaries/whisper-cpu/": "whisper-cpu/",
+      "binaries/sherpa-onnx/": "sherpa-onnx/"
+    },
+    "externalBin": ["binaries/afterword-mcp"]
+  }
+}

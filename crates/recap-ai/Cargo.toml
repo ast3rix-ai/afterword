@@ -1,0 +1,18 @@
+[package]
+name = "recap-ai"
+version = "0.1.0"
+edition = "2021"
+description = "Recap AI layer: providers (Ollama, OpenAI-compatible, Anthropic, Gemini), keychain keys, meeting notes, translation and grounded chat."
+
+[dependencies]
+recap-core = { path = "../recap-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }  # schema property order guides constrained decoding
+thiserror = "2"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+tokio = { version = "1", features = ["rt", "macros", "time", "sync"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls", "http2"] }
+keyring = { version = "3", features = ["windows-native", "apple-native"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "time"] }

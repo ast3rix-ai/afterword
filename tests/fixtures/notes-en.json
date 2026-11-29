@@ -1,0 +1,235 @@
+{
+ "language": "en",
+ "durationSec": 260.0,
+ "segments": [
+  {
+   "id": "seg1",
+   "speaker": "S1",
+   "start": 3.2,
+   "end": 11.2,
+   "text": "Okay, I think we're all here. Sarah, thanks for joining. Tomáš is on the call too, he's leading the build."
+  },
+  {
+   "id": "seg2",
+   "speaker": "S3",
+   "start": 11.8,
+   "end": 17.4,
+   "text": "Hi both. Thanks for fitting me in, I know it's been a busy week."
+  },
+  {
+   "id": "seg3",
+   "speaker": "S2",
+   "start": 18.4,
+   "end": 25.6,
+   "text": "Hi Sarah. I went through the brief you sent on Tuesday, so I've got a decent picture already."
+  },
+  {
+   "id": "seg4",
+   "speaker": "S1",
+   "start": 27.0,
+   "end": 35.4,
+   "text": "Great. I'd like to cover the scope for the first release, the timeline, and the budget, and then agree next steps."
+  },
+  {
+   "id": "seg5",
+   "speaker": "S3",
+   "start": 36.0,
+   "end": 43.2,
+   "text": "Perfect. The timeline is the one my boss keeps asking about, so let's make sure we land that."
+  },
+  {
+   "id": "seg6",
+   "speaker": "S2",
+   "start": 44.2,
+   "end": 53.0,
+   "text": "So, as I understand it, your dispatchers currently track every truck in a shared spreadsheet, and you want a live dashboard instead."
+  },
+  {
+   "id": "seg7",
+   "speaker": "S3",
+   "start": 54.4,
+   "end": 62.0,
+   "text": "Exactly. The spreadsheet breaks every other day. We have about sixty trucks and four dispatchers editing it at once."
+  },
+  {
+   "id": "seg8",
+   "speaker": "S2",
+   "start": 62.6,
+   "end": 77.8,
+   "text": "For the first release I'd propose a map view with every truck's last known position from your GPS provider, a list of today's deliveries with status, and alerts when a delivery is running more than thirty minutes late."
+  },
+  {
+   "id": "seg9",
+   "speaker": "S3",
+   "start": 78.8,
+   "end": 86.0,
+   "text": "That covers most of it. What about the customer notifications, the texts telling customers their delivery is close?"
+  },
+  {
+   "id": "seg10",
+   "speaker": "S1",
+   "start": 87.4,
+   "end": 97.4,
+   "text": "We'd recommend leaving customer notifications for phase two. They need opt-in handling and message templates in three languages, and that's a project on its own."
+  },
+  {
+   "id": "seg11",
+   "speaker": "S3",
+   "start": 98.0,
+   "end": 101.2,
+   "text": "Hmm. How much later would phase two be?"
+  },
+  {
+   "id": "seg12",
+   "speaker": "S2",
+   "start": 102.2,
+   "end": 107.8,
+   "text": "Probably six to eight weeks after the first release, depending on what we learn."
+  },
+  {
+   "id": "seg13",
+   "speaker": "S3",
+   "start": 109.2,
+   "end": 114.0,
+   "text": "Okay, I can live with that. Dashboard first, notifications in phase two."
+  },
+  {
+   "id": "seg14",
+   "speaker": "S2",
+   "start": 114.6,
+   "end": 123.8,
+   "text": "One thing I need from you: which GPS provider are you on, and do they have an API? That's the biggest technical risk."
+  },
+  {
+   "id": "seg15",
+   "speaker": "S3",
+   "start": 124.8,
+   "end": 131.2,
+   "text": "We use Trakline. I honestly don't know about the API. I'll check with our IT contractor."
+  },
+  {
+   "id": "seg16",
+   "speaker": "S2",
+   "start": 132.6,
+   "end": 142.2,
+   "text": "Please do, because if they don't expose positions through an API we'd have to work with their export files, and that changes the design."
+  },
+  {
+   "id": "seg17",
+   "speaker": "S1",
+   "start": 142.8,
+   "end": 151.6,
+   "text": "On timing: if we start on the eighth of December, we can have the first release live by the end of February."
+  },
+  {
+   "id": "seg18",
+   "speaker": "S3",
+   "start": 152.6,
+   "end": 161.0,
+   "text": "End of February works. Our busy season starts in April, so that gives the dispatchers March to get used to it."
+  },
+  {
+   "id": "seg19",
+   "speaker": "S1",
+   "start": 162.4,
+   "end": 167.6,
+   "text": "On budget: our estimate for phase one is twenty-two thousand euros, excluding VAT."
+  },
+  {
+   "id": "seg20",
+   "speaker": "S3",
+   "start": 168.2,
+   "end": 173.0,
+   "text": "That's slightly above what I had approved. My budget is twenty thousand."
+  },
+  {
+   "id": "seg21",
+   "speaker": "S1",
+   "start": 174.0,
+   "end": 181.6,
+   "text": "We could get to twenty thousand if the late-delivery alerts go into phase two as well. Everything else stays."
+  },
+  {
+   "id": "seg22",
+   "speaker": "S3",
+   "start": 183.0,
+   "end": 195.4,
+   "text": "No, the alerts are the main reason the dispatchers want this. Let me take the twenty-two to my director. I think I can get it approved, but I can't promise today."
+  },
+  {
+   "id": "seg23",
+   "speaker": "S1",
+   "start": 196.0,
+   "end": 201.6,
+   "text": "Understood. Then the price stays at twenty-two thousand for now, pending your director's approval."
+  },
+  {
+   "id": "seg24",
+   "speaker": "S2",
+   "start": 202.6,
+   "end": 208.2,
+   "text": "I'd also suggest a fortnightly demo, every second Wednesday, so you see progress early."
+  },
+  {
+   "id": "seg25",
+   "speaker": "S3",
+   "start": 209.6,
+   "end": 213.6,
+   "text": "Yes, please. Wednesdays are fine, afternoons are better for me."
+  },
+  {
+   "id": "seg26",
+   "speaker": "S1",
+   "start": 214.2,
+   "end": 222.2,
+   "text": "Great. So next steps: I'll send the updated proposal with the phase one scope and the twenty-two thousand figure tomorrow."
+  },
+  {
+   "id": "seg27",
+   "speaker": "S2",
+   "start": 223.2,
+   "end": 228.8,
+   "text": "And I'll write up the integration plan once we know about the Trakline API."
+  },
+  {
+   "id": "seg28",
+   "speaker": "S3",
+   "start": 230.2,
+   "end": 239.4,
+   "text": "I'll ask IT about the API this week, and I'll get you an answer on the budget after I've spoken to my director."
+  },
+  {
+   "id": "seg29",
+   "speaker": "S1",
+   "start": 240.0,
+   "end": 247.2,
+   "text": "One open point is who on your side signs off each release. Is that you or the director?"
+  },
+  {
+   "id": "seg30",
+   "speaker": "S3",
+   "start": 248.2,
+   "end": 251.4,
+   "text": "Probably me, but let me confirm that too."
+  },
+  {
+   "id": "seg31",
+   "speaker": "S1",
+   "start": 252.8,
+   "end": 254.8,
+   "text": "Perfect. Thanks Sarah, talk soon."
+  },
+  {
+   "id": "seg32",
+   "speaker": "S3",
+   "start": 255.4,
+   "end": 257.0,
+   "text": "Thanks both, bye."
+  }
+ ],
+ "speakers": {
+  "S1": "Marek",
+  "S2": "Tomáš",
+  "S3": "Speaker 3"
+ }
+}

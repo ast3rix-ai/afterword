@@ -1,0 +1,59 @@
+{
+  "id": "2026-11-28-1000-northwind",
+  "createdAt": "2026-11-28T10:00:00Z",
+  "source": { "kind": "live" },
+  "audioPath": "audio.wav",
+  "status": "ready",
+  "chat": [],
+  "transcript": {
+    "language": "en",
+    "durationSec": 1925,
+    "speakers": { "S1": "Priya Shah", "S2": "Daniel Ruiz", "S3": "Alex Morgan" },
+    "segments": [
+      { "id": "s1", "speaker": "S1", "start": 3.1, "end": 17.4, "text": "Thanks for making time. The goal today is to agree on what ships in the new onboarding and what waits until February." },
+      { "id": "s2", "speaker": "S3", "start": 18.9, "end": 41.2, "text": "From the research side, the clearest signal is that people drop off at the bank connection step. Almost half of the trial users never get past it." },
+      { "id": "s3", "speaker": "S2", "start": 42.5, "end": 66.0, "text": "That matches the funnel. We could let people skip the connection and add it later from the dashboard. It's mostly a design change, the API already supports it." },
+      { "id": "s4", "speaker": "S1", "start": 67.3, "end": 88.8, "text": "I like that. My worry is that if they skip it, the dashboard is empty and the product looks broken. What do they see instead?" },
+      { "id": "s5", "speaker": "S3", "start": 90.0, "end": 118.4, "text": "We tested a sample workspace with demo data in three of the interviews. Everyone understood it was an example, and two of them connected their bank afterwards." },
+      { "id": "s6", "speaker": "S2", "start": 119.9, "end": 140.7, "text": "A sample workspace is a week of work on my side, maybe a bit more because of the reports." },
+      { "id": "s7", "speaker": "S1", "start": 142.2, "end": 165.0, "text": "Then let's do it. Skippable bank connection plus the sample workspace ship in the December release. The redesigned plan picker waits for February." },
+      { "id": "s8", "speaker": "S3", "start": 166.4, "end": 188.9, "text": "Can we at least fix the copy on the plan picker? The word 'seats' confused every single person we talked to." },
+      { "id": "s9", "speaker": "S1", "start": 190.1, "end": 204.6, "text": "Copy changes are fine. Alex, send me a proposal and I'll sign it off." },
+      { "id": "s10", "speaker": "S2", "start": 206.0, "end": 231.5, "text": "One more thing. Legal still hasn't confirmed whether demo data can include realistic company names. I'd rather not block on that." },
+      { "id": "s11", "speaker": "S1", "start": 233.0, "end": 252.2, "text": "Use made-up names for now. I'll chase legal this week and we can swap them later if needed." },
+      { "id": "s12", "speaker": "S3", "start": 253.8, "end": 276.0, "text": "Sounds good. I'll also set up a follow-up test with five new users once the build is on staging." },
+      { "id": "s13", "speaker": "S2", "start": 277.4, "end": 296.9, "text": "Staging should be ready by the twelfth. I'll post in the channel when it's up." },
+      { "id": "s14", "speaker": "S1", "start": 298.3, "end": 318.0, "text": "Perfect. To recap: skippable bank step and sample workspace for December, plan picker copy now, full redesign in February. Thanks, everyone." }
+    ]
+  },
+  "notes": {
+    "title": "Northwind onboarding — what ships in December",
+    "date": "2026-11-28",
+    "participants": ["Priya Shah", "Daniel Ruiz", "Alex Morgan"],
+    "summary": "The team agreed to make the bank connection step skippable and add a sample workspace with demo data in the December release, after research showed almost half of trial users drop off at that step. The redesigned plan picker moves to February, but its confusing copy will be fixed now. Demo data will use made-up company names until legal confirms what is allowed. A follow-up test with five new users is planned once the build reaches staging.",
+    "keyPoints": [
+      "Almost half of trial users never get past the bank connection step.",
+      "The API already supports connecting a bank later, so skipping is mostly a design change.",
+      "In interviews, a sample workspace was understood as an example, and two of three participants connected their bank afterwards.",
+      "The word “seats” on the plan picker confused every participant."
+    ],
+    "decisions": [
+      "Skippable bank connection and a sample workspace ship in the December release.",
+      "The full plan picker redesign moves to February; its copy is fixed now.",
+      "Demo data uses made-up company names until legal confirms."
+    ],
+    "actionItems": [
+      { "id": "a1", "text": "Build the sample workspace with demo data", "owner": "Daniel Ruiz", "due": "2026-12-10", "done": false },
+      { "id": "a2", "text": "Send a copy proposal for the plan picker", "owner": "Alex Morgan", "due": "2026-12-03", "done": false },
+      { "id": "a3", "text": "Ask legal whether demo data can use realistic company names", "owner": "Priya Shah", "due": "2026-12-05", "done": true },
+      { "id": "a4", "text": "Get the build onto staging and post in the channel", "owner": "Daniel Ruiz", "due": "2026-12-12", "done": false },
+      { "id": "a5", "text": "Run a follow-up test with five new users", "owner": "Alex Morgan", "done": false }
+    ],
+    "openQuestions": [
+      "Can demo data include realistic company names?",
+      "What does the dashboard show for users who skip the bank step but never open the sample workspace?"
+    ],
+    "language": "en",
+    "model": "llama3.1:8b"
+  }
+}

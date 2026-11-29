@@ -1,0 +1,354 @@
+{
+ "language": "sk",
+ "durationSec": 433.9,
+ "segments": [
+  {
+   "id": "seg1",
+   "speaker": "S1",
+   "start": 3.2,
+   "end": 12.7,
+   "text": "Dobrý deň, pani Kováčová, počujete nás dobre? Je tu so mnou aj Tomáš, ktorý bude robiť celú technickú časť."
+  },
+  {
+   "id": "seg2",
+   "speaker": "S3",
+   "start": 13.3,
+   "end": 19.3,
+   "text": "Dobrý deň, áno, počujem vás výborne. Ďakujem, že ste si našli čas."
+  },
+  {
+   "id": "seg3",
+   "speaker": "S2",
+   "start": 20.3,
+   "end": 29.8,
+   "text": "Dobrý deň. Ja som si prešiel ten dokument, čo ste nám poslali minulý týždeň, takže mám už nejakú predstavu."
+  },
+  {
+   "id": "seg4",
+   "speaker": "S1",
+   "start": 31.2,
+   "end": 42.7,
+   "text": "Super. Takže dnes by som chcel prejsť tri veci: rozsah, teda čo presne v prvej verzii urobíme, potom termín a nakoniec cenu. Súhlasíte?"
+  },
+  {
+   "id": "seg5",
+   "speaker": "S3",
+   "start": 43.3,
+   "end": 55.3,
+   "text": "Áno, presne to potrebujem. Hlavne ten termín je pre nás dôležitý, lebo vo februári začína sezóna prezúvania a vtedy nám telefóny zvonia celý deň."
+  },
+  {
+   "id": "seg6",
+   "speaker": "S1",
+   "start": 56.3,
+   "end": 67.8,
+   "text": "Rozumiem. Takže aby som zhrnul, čo sme pochopili: chcete, aby si zákazníci vedeli sami online rezervovať termín v autoservise, namiesto toho, aby volali."
+  },
+  {
+   "id": "seg7",
+   "speaker": "S3",
+   "start": 69.2,
+   "end": 77.7,
+   "text": "Áno. A aby im prišla pripomienka, lebo veľa ľudí jednoducho nepríde a my máme potom prázdny zdvihák."
+  },
+  {
+   "id": "seg8",
+   "speaker": "S2",
+   "start": 78.3,
+   "end": 85.8,
+   "text": "To vieme riešiť SMS pripomienkou dvadsaťštyri hodín pred termínom. Plus e-mailové potvrdenie hneď po rezervácii."
+  },
+  {
+   "id": "seg9",
+   "speaker": "S3",
+   "start": 86.8,
+   "end": 92.8,
+   "text": "SMS by bolo ideálne, naši zákazníci sú skôr starší, e-maily veľmi nečítajú."
+  },
+  {
+   "id": "seg10",
+   "speaker": "S2",
+   "start": 94.2,
+   "end": 105.2,
+   "text": "Dobre. Potom potrebujete administráciu, kde vaši ľudia na recepcii vidia kalendár, môžu termíny presúvať, rušiť a zadať aj rezerváciu, keď niekto zavolá."
+  },
+  {
+   "id": "seg11",
+   "speaker": "S3",
+   "start": 105.8,
+   "end": 115.8,
+   "text": "Áno, to určite. A koľko zdvihákov naraz, to sa dá nastaviť? My máme štyri, ale jeden je len na pneuservis."
+  },
+  {
+   "id": "seg12",
+   "speaker": "S2",
+   "start": 116.8,
+   "end": 125.8,
+   "text": "Dá. Každá služba bude mať svoju dĺžku a typ zdviháka, takže systém nedovolí rezervovať viac, ako je kapacita."
+  },
+  {
+   "id": "seg13",
+   "speaker": "S3",
+   "start": 127.2,
+   "end": 135.2,
+   "text": "Výborne. A ešte sme rozmýšľali nad platbou vopred, aby nám ľudia nerušili termíny na poslednú chvíľu."
+  },
+  {
+   "id": "seg14",
+   "speaker": "S1",
+   "start": 135.8,
+   "end": 148.3,
+   "text": "Tu by som bol opatrný. Online platby sú samostatný kus práce, platobná brána, refundácie, faktúry. Navrhujem dať to do druhej fázy, aby sme stihli termín."
+  },
+  {
+   "id": "seg15",
+   "speaker": "S3",
+   "start": 149.3,
+   "end": 155.8,
+   "text": "Hm. A o koľko by to posunulo termín, keby sme to chceli hneď?"
+  },
+  {
+   "id": "seg16",
+   "speaker": "S2",
+   "start": 157.2,
+   "end": 164.7,
+   "text": "Odhadom o tri až štyri týždne. Takže by sme sa dostali až niekde do marca."
+  },
+  {
+   "id": "seg17",
+   "speaker": "S3",
+   "start": 165.3,
+   "end": 171.8,
+   "text": "Tak to nie, to je neskoro. Dobre, platby dáme do druhej fázy, súhlasím."
+  },
+  {
+   "id": "seg18",
+   "speaker": "S1",
+   "start": 172.8,
+   "end": 187.3,
+   "text": "Dobre, takže prvá fáza je: online rezervácie podľa služieb a kapacity zdvihákov, SMS pripomienky a e-mailové potvrdenia, a administrácia pre recepciu. Mobilná aplikácia ani platby v prvej fáze nebudú."
+  },
+  {
+   "id": "seg19",
+   "speaker": "S3",
+   "start": 188.7,
+   "end": 190.7,
+   "text": "Áno, tak to beriem."
+  },
+  {
+   "id": "seg20",
+   "speaker": "S2",
+   "start": 191.3,
+   "end": 200.3,
+   "text": "Ešte jedna technická vec. Spomínali ste, že účtujete v Money S3. Potrebujete, aby sa rezervácie prepisovali aj tam?"
+  },
+  {
+   "id": "seg21",
+   "speaker": "S3",
+   "start": 201.3,
+   "end": 207.3,
+   "text": "To vám teraz neviem povedať, to rieši naša účtovníčka. Opýtam sa jej."
+  },
+  {
+   "id": "seg22",
+   "speaker": "S2",
+   "start": 208.7,
+   "end": 215.7,
+   "text": "Dobre, lebo ak áno, je to ďalšia integrácia a ovplyvní to cenu aj termín."
+  },
+  {
+   "id": "seg23",
+   "speaker": "S3",
+   "start": 216.3,
+   "end": 218.3,
+   "text": "Rozumiem, dám vám vedieť."
+  },
+  {
+   "id": "seg24",
+   "speaker": "S1",
+   "start": 219.3,
+   "end": 230.8,
+   "text": "Tak teraz termín. My vieme spustiť prvú fázu do tridsiateho prvého januára, ak sa dohodneme tento týždeň a dostaneme od vás podklady načas."
+  },
+  {
+   "id": "seg25",
+   "speaker": "S3",
+   "start": 232.2,
+   "end": 237.7,
+   "text": "Tridsiaty prvý január je pre nás v poriadku. Aké podklady potrebujete?"
+  },
+  {
+   "id": "seg26",
+   "speaker": "S2",
+   "start": 238.3,
+   "end": 250.3,
+   "text": "Logo, zoznam služieb aj s cenami a dĺžkou trvania, otváracie hodiny a prístup k hostingu vašej súčasnej stránky, aby sme tam rezervácie vedeli napojiť."
+  },
+  {
+   "id": "seg27",
+   "speaker": "S3",
+   "start": 251.3,
+   "end": 259.3,
+   "text": "To vám pošlem do budúcej stredy, dobre? Prístup k hostingu má náš synovec, musím ho poprosiť."
+  },
+  {
+   "id": "seg28",
+   "speaker": "S1",
+   "start": 260.7,
+   "end": 269.7,
+   "text": "Do budúcej stredy je v poriadku. Ak by to meškalo, posunie sa aj spustenie, to treba povedať úprimne."
+  },
+  {
+   "id": "seg29",
+   "speaker": "S3",
+   "start": 270.3,
+   "end": 271.9,
+   "text": "Jasné, chápem."
+  },
+  {
+   "id": "seg30",
+   "speaker": "S1",
+   "start": 272.9,
+   "end": 283.4,
+   "text": "A cena. Za prvú fázu, tak ako sme ju teraz popísali, sme vám v ponuke dali osemtisíc štyristo eur bez DPH."
+  },
+  {
+   "id": "seg31",
+   "speaker": "S3",
+   "start": 284.8,
+   "end": 292.8,
+   "text": "To je viac, ako sme čakali. Nevedeli by ste ísť dole? Predsa len, platby sme vyškrtli."
+  },
+  {
+   "id": "seg32",
+   "speaker": "S1",
+   "start": 293.4,
+   "end": 306.4,
+   "text": "Platby v tej sume neboli, tie by boli navyše. Ale vieme vám vyjsť v ústrety: keď podpíšeme do konca novembra, dáme sedemtisíc deväťsto eur bez DPH."
+  },
+  {
+   "id": "seg33",
+   "speaker": "S3",
+   "start": 307.4,
+   "end": 317.4,
+   "text": "Sedemtisíc deväťsto. Dobre, s tým viem ísť za manželom, ale myslím, že to bude v poriadku. Ako by vyzerala platba?"
+  },
+  {
+   "id": "seg34",
+   "speaker": "S1",
+   "start": 318.8,
+   "end": 324.8,
+   "text": "Tridsať percent záloha pri podpise zmluvy a zvyšok po odovzdaní a spustení."
+  },
+  {
+   "id": "seg35",
+   "speaker": "S3",
+   "start": 325.4,
+   "end": 327.4,
+   "text": "To je férové. Súhlasím."
+  },
+  {
+   "id": "seg36",
+   "speaker": "S1",
+   "start": 328.4,
+   "end": 338.9,
+   "text": "A SMS-ky sa platia zvlášť podľa počtu, to je poplatok operátorovi, rádovo pár centov za správu. To nie je naša marža."
+  },
+  {
+   "id": "seg37",
+   "speaker": "S3",
+   "start": 340.3,
+   "end": 342.3,
+   "text": "Dobre, s tým počítame."
+  },
+  {
+   "id": "seg38",
+   "speaker": "S2",
+   "start": 342.9,
+   "end": 353.4,
+   "text": "Ja by som ešte navrhol, aby sme sa počas vývoja stretávali raz týždenne, krátko, pätnásť minút, a ukázali vám, kde sme."
+  },
+  {
+   "id": "seg39",
+   "speaker": "S3",
+   "start": 354.4,
+   "end": 359.9,
+   "text": "To sa mi páči. Najlepšie vo štvrtok ráno, napríklad o desiatej?"
+  },
+  {
+   "id": "seg40",
+   "speaker": "S1",
+   "start": 361.3,
+   "end": 365.3,
+   "text": "Štvrtok o desiatej nám vyhovuje. Pošlem vám pozvánku."
+  },
+  {
+   "id": "seg41",
+   "speaker": "S1",
+   "start": 365.9,
+   "end": 375.9,
+   "text": "Takže ďalšie kroky. Ja vám do pondelka pošlem zmluvu a zálohovú faktúru. Tomáš pripraví technickú špecifikáciu prvej fázy do piatku."
+  },
+  {
+   "id": "seg42",
+   "speaker": "S2",
+   "start": 376.9,
+   "end": 381.4,
+   "text": "Áno, do piatku to budete mať v mailovej schránke."
+  },
+  {
+   "id": "seg43",
+   "speaker": "S3",
+   "start": 382.8,
+   "end": 393.8,
+   "text": "A ja pošlem logo, služby, otváracie hodiny a prístup k hostingu do budúcej stredy. A opýtam sa účtovníčky na to Money S3."
+  },
+  {
+   "id": "seg44",
+   "speaker": "S1",
+   "start": 394.4,
+   "end": 398.4,
+   "text": "Výborne. Ešte niečo, čo by ste chceli doplniť?"
+  },
+  {
+   "id": "seg45",
+   "speaker": "S3",
+   "start": 399.4,
+   "end": 407.9,
+   "text": "Ešte ma napadlo, či by si zákazník mohol vybrať konkrétneho mechanika. Ale to asi nie je nutné."
+  },
+  {
+   "id": "seg46",
+   "speaker": "S2",
+   "start": 409.3,
+   "end": 418.3,
+   "text": "Technicky to ide, ale skomplikuje to kalendár. Navrhujem nechať to otvorené a rozhodnúť sa po prvom mesiaci prevádzky."
+  },
+  {
+   "id": "seg47",
+   "speaker": "S3",
+   "start": 418.9,
+   "end": 420.9,
+   "text": "Dobre, nechajme to tak."
+  },
+  {
+   "id": "seg48",
+   "speaker": "S1",
+   "start": 421.9,
+   "end": 427.9,
+   "text": "Tak ďakujeme, pani Kováčová, bolo to veľmi produktívne. Ozveme sa s dokumentmi."
+  },
+  {
+   "id": "seg49",
+   "speaker": "S3",
+   "start": 429.3,
+   "end": 431.3,
+   "text": "Aj ja ďakujem, dovidenia."
+  }
+ ],
+ "speakers": {
+  "S1": "Marek",
+  "S2": "Tomáš",
+  "S3": "Martina Kováčová"
+ }
+}

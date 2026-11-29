@@ -1,0 +1,44 @@
+[package]
+name = "afterword"
+version = "0.1.0"
+description = "Drop a recording, get beautiful meeting notes, then talk to them with your own AI."
+license = "MIT"
+edition = "2021"
+default-run = "afterword"
+
+[lib]
+name = "recap_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "afterword"
+path = "src/main.rs"
+
+[features]
+# Real engine and AI by default. `--no-default-features` gives the preview backend (realistic
+# stub data, no models needed) for reviewing the UI.
+default = ["engine", "ai"]
+# Real transcription, diarization and live capture (crates/recap-engine).
+engine = ["dep:recap-engine"]
+# Real notes, translation, chat, providers and keychain (crates/recap-ai).
+ai = ["dep:recap-ai", "dep:tokio"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+recap-core = { path = "../crates/recap-core" }
+recap-engine = { path = "../crates/recap-engine", optional = true }
+recap-ai = { path = "../crates/recap-ai", optional = true }
+tauri = { version = "2", features = ["tray-icon", "protocol-asset", "image-png"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "time"], optional = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Transparent, borderless recording pill on macOS.
+tauri = { version = "2", features = ["tray-icon", "protocol-asset", "image-png", "macos-private-api"] }

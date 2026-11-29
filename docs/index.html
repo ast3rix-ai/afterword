@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterword · meeting notes you can talk to</title>
+<meta name="description" content="Drop a recording. Get beautiful meeting notes. Talk to them with your own AI. A calm desktop app, local by default, with an MCP plugin for Claude.">
+<meta name="color-scheme" content="light dark">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#FBFBFD; --bg-alt:#F2F4F8; --surface:#FFFFFF; --ink:#1D1D1F; --ink-2:#4A4D55; --ink-3:#7C818B;
+  --line:#E3E6ED; --accent:#1F63F0; --accent-ink:#1A59DE; --accent-soft:rgba(31,99,240,.08);
+  --code:#F4F6FA; --shadow:0 24px 60px -24px rgba(23,48,110,.22);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0C0C0E; --bg-alt:#141418; --surface:#18181C; --ink:#F5F5F7; --ink-2:#C4C6CC; --ink-3:#8E929B;
+  --line:#2A2B31; --accent:#3F86FF; --accent-ink:#7AA9FF; --accent-soft:rgba(63,134,255,.14);
+  --code:#1C1D22; --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto;display:block}
+.steps>*,.features>*,.pair>*,.mcp>*,.privacy>*{min-width:0}
+h1,h2{overflow-wrap:break-word}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.scrolled{border-bottom-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .brand img{height:30px;width:auto}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{color:var(--ink-2)}
+nav ul a:hover{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:600;font-size:16px;transition:transform .15s ease-out,background .15s ease-out}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{color:var(--ink);background:var(--bg-alt)}
+header.hero{padding:72px 0 24px;text-align:center}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.022em;line-height:1.1;margin:0}
+h1{font-size:clamp(38px,6.4vw,68px);font-weight:700;max-width:16ch;margin:0 auto}
+.lede{font-size:clamp(18px,2.2vw,21px);color:var(--ink-2);max-width:40ch;margin:22px auto 30px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.status{margin-top:18px;font-size:14px;color:var(--ink-3)}
+.stage{margin:52px auto 0;max-width:960px;border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+section{padding:96px 0}
+section.alt{background:var(--bg-alt)}
+h2{font-size:clamp(30px,4.2vw,44px);font-weight:700;max-width:22ch}
+.sub{color:var(--ink-2);font-size:19px;max-width:56ch;margin:16px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px}
+.step h3{font-size:21px;margin-bottom:10px}
+.step p{margin:0;color:var(--ink-2);font-size:16px}
+.step .ico{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:18px}
+.shot{margin-top:48px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+.cap{font-size:14px;color:var(--ink-3);margin-top:12px;text-align:center}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 48px;margin-top:44px}
+.feature h3{font-size:20px;margin-bottom:8px}
+.feature p{margin:0;color:var(--ink-2);font-size:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.pair figure{margin:0}
+.pair .shot{margin-top:0}
+.pill{display:flex;justify-content:center;margin-top:40px}
+.pill img{width:296px;border-radius:28px;box-shadow:var(--shadow)}
+.mcp{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start;margin-top:40px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+td:first-child{padding-right:16px;white-space:nowrap}
+code{font-family:var(--mono);font-size:.88em;color:var(--ink)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14px;line-height:1.55;margin:12px 0 22px}
+pre code{font-size:inherit}
+p code{overflow-wrap:anywhere}
+.label{font-weight:600;font-size:15px;margin:0}
+.privacy{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:44px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 28px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{margin:0;color:var(--ink-2);font-size:16px}
+.faq{margin-top:36px;max-width:760px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--ink-3);font-weight:400;transition:transform .2s ease-out}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:10px 0 0;color:var(--ink-2)}
+.roadmap{margin:28px 0 0;padding-left:20px;color:var(--ink-2)}
+.roadmap li{margin:6px 0}
+footer{padding:48px 0 64px;border-top:1px solid var(--line);color:var(--ink-3);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.22,.8,.26,1),transform .9s cubic-bezier(.22,.8,.26,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media (max-width:860px){
+  nav ul{display:none}
+  .steps,.features,.pair,.mcp,.privacy{grid-template-columns:1fr}
+  section{padding:72px 0}
+  header.hero{padding-top:48px}
+}
+@media (max-width:480px){.wrap{padding:0 16px}.stage{border-radius:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Afterword home">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+        <img src="assets/logo.svg" alt="Afterword" width="125" height="30">
+      </picture>
+    </a>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#mcp">Claude plugin</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+<header class="hero">
+  <div class="wrap">
+    <h1>What was said, after the meeting.</h1>
+    <p class="lede">Drop a recording. Get beautiful meeting notes. Talk to them with your own AI.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#build">Build from source</a>
+
+      <a class="btn ghost" href="https://github.com/ast3rix-ai/afterword">View on GitHub</a>
+    </div>
+    <p class="status">Early preview · Windows now, macOS next · local by default · MIT</p>
+    <div class="stage">
+      <img src="assets/hero.svg" width="960" height="540" alt="A recording drops into the Afterword window, becomes a transcript with coloured speaker names, folds into a notes card with summary, decisions and action items, and the chat drafts the follow-up email.">
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Three steps. No settings to start.</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></div>
+        <h3>Drop a recording, or record</h3>
+        <p>Drag in M4A, MP3, WAV, MP4, MOV, WebM, OGG or Opus. Or press Record, here or in the tray, to capture your microphone and the sound from your computer.</p>
+      </div>
+      <div class="step reveal">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6h14M5 11h14M5 16h9"/></svg></div>
+        <h3>Get transcript and notes</h3>
+        <p>Transcribed on your machine with whisper.cpp, labelled by speaker, then written up: summary, key points, decisions, action items, open questions.</p>
+      </div>
+      <div class="step reveal">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+        <h3>Talk to the meeting</h3>
+        <p>Ask anything, or tap a quick action: draft the follow-up email, turn action items into a task list, translate the notes.</p>
+      </div>
+    </div>
+    <figure class="reveal" style="margin:0">
+      <div class="shot"><img src="assets/meeting-en-light.png" width="1440" height="900" loading="lazy" alt="A finished meeting in Afterword: title, date, length, language and participants, summary, key points and decisions, with the speaker-labelled transcript on the right."></div>
+      <figcaption class="cap">A Slovak meeting with the English interface. The notes stay in the meeting’s language. Sample data.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="features" class="alt">
+  <div class="wrap">
+    <h2>Notes that read like a good assistant wrote them.</h2>
+    <p class="sub">One window, one drop zone, one record button. The notes are the product.</p>
+    <div class="features">
+      <div class="feature reveal"><h3>Drop or record</h3><p>Start and stop a recording of any meeting from the tray or menu bar: system audio and microphone, with a visible indicator while it records.</p></div>
+      <div class="feature reveal"><h3>Speaker labels</h3><p>Local diarization labels Speaker 1…N. Rename a speaker once and it changes everywhere. Click a line to play from there.</p></div>
+      <div class="feature reveal"><h3>Any language</h3><p>Auto-detected, or pick one, or Mixed. Notes are written in the meeting’s language, and one click translates them. Tested on Slovak and English meetings.</p></div>
+      <div class="feature reveal"><h3>Your own AI</h3><p>Local Ollama is detected and used first. Or bring your own Claude, OpenAI, Gemini or OpenRouter key, or any OpenAI-compatible endpoint.</p></div>
+      <div class="feature reveal"><h3>Finished documents</h3><p>Checkable action items with owner and due date. Export Markdown or PDF, or copy as rich text.</p></div>
+      <div class="feature reveal"><h3>A plugin for Claude</h3><p>Claude Desktop, Claude Code and other MCP clients can read your meetings and act on the action items.</p></div>
+    </div>
+    <div class="pair">
+      <figure class="reveal"><div class="shot"><img src="assets/home-en-light.png" width="1280" height="772" loading="lazy" alt="Afterword home: a Drop a recording zone, a Record a meeting button with the Ctrl Shift R shortcut, and recent meetings."></div><figcaption class="cap">Drop a file or record.</figcaption></figure>
+      <figure class="reveal"><div class="shot"><img src="assets/ask-chat-en-light.png" width="1440" height="900" loading="lazy" alt="The Ask drawer beside the notes: a question about the meeting, a grounded answer and a drafted follow-up email."></div><figcaption class="cap">Answers grounded on the transcript and notes.</figcaption></figure>
+    </div>
+    <figure class="pill reveal" style="flex-direction:column;align-items:center;margin-left:0;margin-right:0">
+      <img src="assets/real-pill.png" width="296" height="56" loading="lazy" alt="The floating recording pill: a red dot, elapsed time, a live waveform, pause and stop.">
+      <figcaption class="cap">While recording, a small pill shows the time and a live waveform.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="mcp">
+  <div class="wrap">
+    <h2>Let Claude act on your meetings.</h2>
+    <p class="sub">Afterword ships <code>afterword-mcp</code>, a stdio MCP server. It reads your meetings and writes only a request file to queue a new transcription.</p>
+    <div class="mcp">
+      <table>
+        <tr><td><code>list_meetings</code></td><td>Newest first, with title, date, duration, language and open action items</td></tr>
+        <tr><td><code>get_notes</code></td><td>Notes as Markdown, action items as checkboxes</td></tr>
+        <tr><td><code>get_transcript</code></td><td><code>[mm:ss] Speaker: text</code> lines, or raw JSON</td></tr>
+        <tr><td><code>search_meetings</code></td><td>Case-, accent- and word-ending-insensitive search</td></tr>
+        <tr><td><code>transcribe_file</code></td><td>Queue an audio or video file for the app</td></tr>
+      </table>
+      <div>
+        <p class="label">Claude Desktop · <code>claude_desktop_config.json</code></p>
+<pre><code>{
+  "mcpServers": {
+    "afterword": {
+      "command": "C:\\path\\to\\afterword-mcp.exe",
+      "args": []
+    }
+  }
+}</code></pre>
+        <p class="label">Claude Code</p>
+<pre><code>claude mcp add afterword -- &lt;path&gt;/afterword-mcp</code></pre>
+        <p style="margin:0;font-size:15px;color:var(--ink-3)">Reads <code>%APPDATA%\app.afterword.desktop</code> on Windows, <code>~/Library/Application Support/app.afterword.desktop</code> on macOS, or the folder you chose in Settings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy" class="alt">
+  <div class="wrap">
+    <h2>Local by default. Yours by design.</h2>
+    <div class="privacy">
+      <div class="card reveal"><h3>On your computer</h3><p>Transcription, speaker labels and, with Ollama, the notes and the chat all run locally. No account, no cloud sync.</p></div>
+      <div class="card reveal"><h3>Paid models only with your key</h3><p>Choose Claude, OpenAI, Gemini or OpenRouter and that request goes to the provider under your account. Keys live in the OS keychain.</p></div>
+      <div class="card reveal"><h3>Plain files</h3><p>One folder per meeting, with the notes as Markdown, in a location you choose.</p></div>
+      <div class="card reveal"><h3>Consent is yours</h3><p>Tell people you are recording and follow the law where you and they are. Afterword reminds you once and shows an indicator while it records.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <h2>Early preview. Build it today.</h2>
+    <p class="sub">Windows first, macOS next. Downloads arrive with the first release. You need Node.js 22 and Rust; Ollama is recommended for local notes.</p>
+<pre><code>npm install
+powershell -File scripts/fetch-binaries.ps1 -Dest src-tauri\binaries
+npm run tauri dev</code></pre>
+    <p class="label">Roadmap</p>
+    <ul class="roadmap">
+      <li>macOS build with system audio and a menu-bar app</li>
+      <li>First signed Windows release</li>
+      <li>Czech and German interface, more after</li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Does it need the internet?</summary><p>Not for transcription, speaker labels or local notes. It needs a connection to download models once, and when you choose a paid provider.</p></details>
+      <details><summary>Does it join my calls?</summary><p>No. It records the sound on your own computer, so it works with any meeting app and nobody sees a bot.</p></details>
+      <details><summary>What about mixed-language meetings?</summary><p>Choose Mixed and each part keeps its own language, for example a Slovak meeting with an English-speaking client.</p></details>
+      <details><summary>Can Claude act on my action items?</summary><p>Yes, through the MCP plugin: Claude reads the notes and uses its own tools to follow up.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Afterword · MIT licensed · by the author of <a href="https://github.com/ast3rix-ai/cutword">Cutword</a>, edit video by deleting words.</span>
+    <span>Screenshots use sample data.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
